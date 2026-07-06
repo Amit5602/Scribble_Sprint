@@ -42,7 +42,7 @@ npm run dev:frontend
 Open the app here:
 
 ```bash
-http://localhost:5175
+http://localhost:5173/
 ```
 
 You can also run each side from inside its own folder if that feels easier:
