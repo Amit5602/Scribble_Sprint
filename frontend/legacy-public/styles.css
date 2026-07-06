@@ -1,0 +1,270 @@
+:root {
+  --bg: #f6efe5;
+  --card: rgba(255, 252, 246, 0.9);
+  --ink: #1e1b18;
+  --muted: #73685c;
+  --accent: #f97316;
+  --accent-2: #ef4444;
+  --line: #e4d7c8;
+  --success: #15803d;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: Georgia, "Times New Roman", serif;
+  color: var(--ink);
+  background:
+    radial-gradient(circle at top left, rgba(249, 115, 22, 0.2), transparent 30%),
+    radial-gradient(circle at bottom right, rgba(239, 68, 68, 0.14), transparent 28%),
+    linear-gradient(135deg, #f8f4ed, #efe3d0);
+  min-height: 100vh;
+}
+
+button,
+input {
+  font: inherit;
+}
+
+.shell {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 24px;
+}
+
+.hero {
+  display: flex;
+  justify-content: space-between;
+  gap: 16px;
+  align-items: flex-start;
+  margin-bottom: 24px;
+}
+
+.eyebrow {
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  font-size: 12px;
+  color: var(--muted);
+  margin-bottom: 8px;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin-top: 0;
+}
+
+h1 {
+  font-size: clamp(2.4rem, 5vw, 4.5rem);
+  line-height: 0.95;
+  margin-bottom: 12px;
+}
+
+.subcopy {
+  max-width: 620px;
+  color: var(--muted);
+  font-size: 1.05rem;
+}
+
+.pill {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  padding: 10px 14px;
+}
+
+.layout {
+  display: grid;
+  gap: 20px;
+}
+
+.card {
+  background: var(--card);
+  border: 1px solid rgba(175, 146, 115, 0.25);
+  border-radius: 24px;
+  padding: 20px;
+  box-shadow: 0 18px 45px rgba(76, 54, 33, 0.08);
+  backdrop-filter: blur(10px);
+}
+
+.card-auth {
+  max-width: 820px;
+}
+
+label {
+  display: block;
+  color: var(--muted);
+  margin-bottom: 14px;
+}
+
+input {
+  width: 100%;
+  margin-top: 6px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  border: 1px solid var(--line);
+  background: rgba(255, 255, 255, 0.75);
+}
+
+.settings-grid,
+.actions,
+.join-bar,
+.topbar,
+.room-meta,
+.main-grid,
+.toolbar,
+.panel-head,
+.chat-entry,
+.word-choices {
+  display: grid;
+  gap: 12px;
+}
+
+.settings-grid {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.actions {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  margin: 12px 0;
+}
+
+.join-bar {
+  grid-template-columns: 2fr 1fr 1fr;
+}
+
+button {
+  border: 0;
+  border-radius: 14px;
+  background: var(--accent);
+  color: white;
+  padding: 12px 14px;
+  cursor: pointer;
+  font-weight: 700;
+}
+
+button.secondary {
+  background: #8b5e34;
+}
+
+button.ghost {
+  background: transparent;
+  color: var(--ink);
+  border: 1px solid var(--line);
+}
+
+button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.hidden {
+  display: none !important;
+}
+
+.topbar {
+  grid-template-columns: 1.4fr 1fr;
+  margin-bottom: 18px;
+}
+
+.room-meta {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.meta-box,
+.word-box {
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  padding: 16px;
+  background: rgba(255, 255, 255, 0.6);
+}
+
+.meta-box span,
+.word-box span,
+.word-box p {
+  color: var(--muted);
+}
+
+.main-grid {
+  grid-template-columns: 280px minmax(0, 1fr) 320px;
+  align-items: start;
+}
+
+.players-list,
+.messages {
+  display: grid;
+  gap: 10px;
+}
+
+.player-card,
+.message {
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  padding: 12px;
+  background: rgba(255, 255, 255, 0.72);
+}
+
+.player-card strong {
+  display: block;
+}
+
+.player-card .score {
+  color: var(--accent-2);
+}
+
+.toolbar {
+  grid-template-columns: auto auto auto auto;
+  justify-content: start;
+  align-items: center;
+  margin-bottom: 12px;
+}
+
+.canvas-card canvas {
+  width: 100%;
+  border-radius: 20px;
+  background: #fff;
+  border: 2px solid #eadbc8;
+  touch-action: none;
+}
+
+.chat-card {
+  min-height: 640px;
+}
+
+.messages {
+  height: 540px;
+  overflow-y: auto;
+  margin-bottom: 12px;
+}
+
+.message.system {
+  border-style: dashed;
+}
+
+.message.correct {
+  border-color: rgba(21, 128, 61, 0.35);
+  background: rgba(220, 252, 231, 0.75);
+}
+
+.word-choices {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin-top: 14px;
+}
+
+.word-choices button {
+  background: #1f2937;
+}
+
+@media (max-width: 1100px) {
+  .main-grid,
+  .topbar,
+  .settings-grid,
+  .actions,
+  .join-bar {
+    grid-template-columns: 1fr;
+  }
+}

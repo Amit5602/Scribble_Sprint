@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Scribble Sprint</title>
+    <link rel="stylesheet" href="/styles.css" />
+  </head>
+  <body>
+    <div class="shell">
+      <header class="hero">
+        <div>
+          <p class="eyebrow">Realtime Multiplayer Drawing Game</p>
+          <h1>Scribble Sprint</h1>
+          <p class="subcopy">
+            Create a room, invite friends, draw the word, and race to the top of the leaderboard.
+          </p>
+        </div>
+        <div class="pill" id="connectionStatus">Connecting...</div>
+      </header>
+
+      <main class="layout">
+        <section class="card card-auth" id="authCard">
+          <h2>Join the chaos</h2>
+          <label>
+            Your name
+            <input id="playerName" maxlength="20" placeholder="Enter your name" />
+          </label>
+
+          <div class="settings-grid">
+            <label>
+              Max players
+              <input id="maxPlayers" type="number" min="2" max="12" value="8" />
+            </label>
+            <label>
+              Rounds
+              <input id="rounds" type="number" min="1" max="10" value="3" />
+            </label>
+            <label>
+              Draw time
+              <input id="drawTime" type="number" min="20" max="240" value="80" />
+            </label>
+            <label>
+              Word choices
+              <input id="wordChoices" type="number" min="2" max="5" value="3" />
+            </label>
+          </div>
+
+          <div class="actions">
+            <button id="createPublicRoom">Create Public Room</button>
+            <button id="createPrivateRoom" class="secondary">Create Private Room</button>
+          </div>
+
+          <div class="join-bar">
+            <input id="roomCode" maxlength="6" placeholder="Room code" />
+            <button id="joinRoom">Join Room</button>
+            <button id="quickJoin" class="ghost">Quick Join</button>
+          </div>
+        </section>
+
+        <section class="game hidden" id="gameView">
+          <div class="topbar">
+            <div class="room-meta">
+              <div class="meta-box">
+                <span>Room</span>
+                <strong id="roomIdLabel">-</strong>
+              </div>
+              <div class="meta-box">
+                <span>Round</span>
+                <strong id="roundLabel">-</strong>
+              </div>
+              <div class="meta-box">
+                <span>Drawer</span>
+                <strong id="drawerLabel">-</strong>
+              </div>
+            </div>
+            <div class="word-box">
+              <span id="phaseLabel">Lobby</span>
+              <h2 id="wordLabel">Waiting to start</h2>
+              <p id="timerLabel">-</p>
+            </div>
+          </div>
+
+          <div class="main-grid">
+            <aside class="card side-panel">
+              <div class="panel-head">
+                <h3>Players</h3>
+                <button id="startGame" class="hidden">Start Game</button>
+              </div>
+              <div id="playersList" class="players-list"></div>
+            </aside>
+
+            <section class="card canvas-card">
+              <div class="toolbar">
+                <input type="color" id="brushColor" value="#f97316" />
+                <input type="range" id="brushSize" min="2" max="16" value="4" />
+                <button id="undoBtn">Undo</button>
+                <button id="clearBtn">Clear</button>
+              </div>
+              <canvas id="board" width="900" height="520"></canvas>
+              <div id="wordChoicesBar" class="word-choices hidden"></div>
+            </section>
+
+            <aside class="card chat-card">
+              <h3>Chat & Guesses</h3>
+              <div id="messages" class="messages"></div>
+              <div class="chat-entry">
+                <input id="messageInput" placeholder="Type your guess or message" />
+                <button id="sendMessage">Send</button>
+              </div>
+            </aside>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="/app.js"></script>
+  </body>
+  </html>

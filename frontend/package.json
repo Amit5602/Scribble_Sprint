@@ -1,0 +1,10 @@
+{
+  "name": "skribbl-clone-frontend",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite --configLoader runner",
+    "build": "vite build",
+    "preview": "vite preview"
+  }
+}
