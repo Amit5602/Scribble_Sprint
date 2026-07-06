@@ -11,19 +11,28 @@ function createServer() {
   const server = http.createServer(app);
   const io = new Server(server);
 
-  const distPath = path.join(__dirname, "..", "dist");
-  const publicPath = path.join(__dirname, "..", "public");
-  const staticPath = fs.existsSync(distPath) ? distPath : publicPath;
+  const candidateStaticPaths = [
+    path.join(__dirname, "..", "dist"),
+    path.join(__dirname, "..", "frontend", "dist"),
+    path.join(__dirname, "..", "public")
+  ];
+  const staticPath = candidateStaticPaths.find((candidate) => fs.existsSync(candidate));
+  const indexPath = staticPath ? path.join(staticPath, "index.html") : null;
 
-  app.use(express.static(staticPath));
-  app.get("*", (req, res, next) => {
-    if (req.path.startsWith("/socket.io")) {
-      next();
-      return;
-    }
-    const indexPath = path.join(staticPath, "index.html");
-    res.sendFile(indexPath);
-  });
+  if (staticPath && fs.existsSync(indexPath)) {
+    app.use(express.static(staticPath));
+    app.get("*", (req, res, next) => {
+      if (req.path.startsWith("/socket.io")) {
+        next();
+        return;
+      }
+      res.sendFile(indexPath);
+    });
+  } else {
+    app.get("*", (req, res) => {
+      res.status(503).send("Frontend build not found. Run npm run build before starting the server.");
+    });
+  }
 
   const roomManager = new RoomManager();
   setupGameFlow({ io, roomManager });

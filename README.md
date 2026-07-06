@@ -105,7 +105,7 @@ The usual flow is:
 ## Live URL
 
 ```text
-https://your-app-url.example
+https://scribble-sprint.onrender.com
 ```
 
 ## A Small Note
